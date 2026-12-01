@@ -398,3 +398,20 @@ body{isolation:isolate}.scroll-symbol{z-index:1;width:76px;height:76px;border:0;
 .skills-tags { list-style:none; display:flex; flex-wrap:wrap; gap:7px; padding:0; margin:0; }
 .skills-tags li { font-size:11px; line-height:1.5; padding:5px 8px; border:1px solid var(--line); border-radius:6px; color:var(--text); overflow-wrap:anywhere; }
 @media(min-width:761px) and (max-width:1150px), (max-width:480px) { .skills-block.skills-grid { grid-template-columns:minmax(0,1fr); } }
+
+/* Give the About introduction a balanced companion and the toolkit its own space. */
+#about > .section-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:64px; }
+.about-journey { padding:32px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+.about-journey h3 { font-size:clamp(24px,2.4vw,36px); line-height:1.2; letter-spacing:-.03em; margin:14px 0 28px; }
+.about-journey ol { list-style:none; margin:0; padding:0; }
+.about-journey li { display:flex; gap:18px; padding:20px 0; border-top:1px solid var(--line); }
+.journey-marker { color:var(--accent); font-size:11px; padding-top:4px; }
+.about-journey strong { font-size:15px; }.about-journey li p { color:var(--muted); font-size:13px; line-height:1.75; margin:7px 0 0; }
+.skills-section { padding-top:80px; padding-bottom:90px; border-top:1px solid var(--line); }
+.skills-section-heading { max-width:700px; }.skills-section-heading h2 { font-size:clamp(32px,4.2vw,58px); letter-spacing:-.045em; line-height:1.12; margin:16px 0 20px; }
+.skills-section-heading > p:last-child { color:var(--muted); line-height:1.8; max-width:580px; }
+.skills-section .skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:36px; }
+.skills-section .skills-grid > .skills-category { padding:28px; }
+.skills-section .skills-grid strong { font-size:20px; }.skills-section .skills-grid .skills-description { font-size:14px; }
+.skills-section .skills-tags li { font-size:13px; padding:7px 11px; }
+@media(max-width:760px) { #about > .section-heading { grid-template-columns:1fr; gap:32px; }.about-journey { padding:24px; }.skills-section .skills-grid { grid-template-columns:1fr; }.skills-section .skills-grid > .skills-category { padding:24px; } }
