@@ -415,3 +415,16 @@ body{isolation:isolate}.scroll-symbol{z-index:1;width:76px;height:76px;border:0;
 .skills-section .skills-grid strong { font-size:20px; }.skills-section .skills-grid .skills-description { font-size:14px; }
 .skills-section .skills-tags li { font-size:13px; padding:7px 11px; }
 @media(max-width:760px) { #about > .section-heading { grid-template-columns:1fr; gap:32px; }.about-journey { padding:24px; }.skills-section .skills-grid { grid-template-columns:1fr; }.skills-section .skills-grid > .skills-category { padding:24px; } }
+
+/* Match the portrait card to the adjacent biography instead of a fixed tall photo. */
+@media(min-width:761px) {
+  .about-grid { align-items:stretch; }
+  .about-grid > .about-portrait { align-self:stretch; display:flex; flex-direction:column; transform:none; }
+  .about-grid > .about-portrait.will-reveal.is-visible { transform:none; }
+  .about-grid > .about-portrait img { flex:1 1 0; height:0; min-height:260px; max-height:none; width:100%; object-fit:cover; object-position:center 40%; }
+  .about-grid > .about-portrait > div:not(.portrait-speech) { flex-shrink:0; }
+}
+@media(max-width:760px) {
+  .about-grid > .about-portrait { max-width:320px; }
+  .about-grid > .about-portrait img { height:auto; aspect-ratio:4/5; max-height:380px; }
+}
